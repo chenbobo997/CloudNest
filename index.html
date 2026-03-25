@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>云栖小窝</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 开屏页 -->
+    <div id="splash-screen" class="splash-screen">
+        <h1>云栖小窝</h1>
+        <p>愿你被世界温柔以待，</p>
+        <p>也愿这里，永远是你最安心的小世界。</p>
+    </div>
+
+    <!-- 动态背景 -->
+    <div class="background">
+        <div class="clouds">
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+        </div>
+        <div class="stars">
+            <!-- 星星将通过JavaScript动态添加 -->
+        </div>
+    </div>
+
+    <!-- 主应用容器 -->
+    <div class="emotion-app">
+        <h1>☁️ 云栖小窝</h1>
+        
+        <!-- 动画强度控制 -->
+        <div class="settings-section">
+            <label class="toggle-label">
+                <input type="checkbox" id="animation-toggle">
+                <span class="toggle-slider"></span>
+                🎨 轻度动画模式
+            </label>
+            <label class="toggle-label">
+                <input type="checkbox" id="theme-toggle">
+                <span class="toggle-slider"></span>
+                🌙 夜晚模式
+            </label>
+            <button id="diary-btn" class="diary-btn">📓 心情日记</button>
+            <button id="favorites-btn" class="diary-btn">⭐ 收藏语录</button>
+            <button id="heal-btn" class="diary-btn">💖 一键治愈</button>
+        </div>
+        
+        <!-- 收藏语录模态框 -->
+        <div id="favorites-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h2>⭐ 收藏语录</h2>
+                <div id="favorites-content" class="favorites-content"></div>
+            </div>
+        </div>
+        
+        <!-- 心情日记模态框 -->
+        <div id="diary-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h2>📓 心情日记</h2>
+                <button id="export-diary-btn" class="export-btn">📤 导出日记</button>
+                <div id="diary-content" class="diary-content"></div>
+            </div>
+        </div>
+        
+        <!-- 输入区域 -->
+        <div class="input-section">
+            <input type="text" id="emotion-input" placeholder="分享你的心情..." maxlength="200">
+            <button id="voice-input-btn" class="voice-btn">🎤</button>
+            <div id="suggestions" class="suggestions"></div>
+        </div>
+        
+        <!-- 回应区域 -->
+        <div class="response-section">
+            <div id="response-bubble" class="response-bubble"></div>
+        </div>
+    </div>
+
+    <!-- 动画容器 -->
+    <div id="animation-container" class="animation-container"></div>
+    
+    <!-- 小宠物容器 -->
+    <div id="pets-container" class="pets-container"></div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

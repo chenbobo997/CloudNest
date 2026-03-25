@@ -1,0 +1,1064 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background 1s ease, color 1s ease;
+    animation: breathe 8s ease-in-out infinite;
+}
+
+/* 开屏页样式 */
+.splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: fade-in 1s ease-in-out forwards, fade-out 1s ease-in-out 4s forwards;
+}
+
+.splash-screen h1 {
+    font-size: 48px;
+    color: #fff;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    margin-bottom: 30px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.splash-screen p {
+    font-size: 18px;
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    margin-bottom: 10px;
+    opacity: 0;
+    animation: fade-in 1s ease-in-out 1s forwards;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade-out {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(1.1);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* 呼吸动画 */
+@keyframes breathe {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.9;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* 夜晚模式的呼吸动画 */
+body.night {
+    animation: breathe 10s ease-in-out infinite;
+}
+
+/* 更圆润的字体样式 */
+h1 {
+    font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+#emotion-input {
+    font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.response-bubble {
+    font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.toggle-label {
+    font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.suggestion-item {
+    font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 夜晚模式 */
+body.night {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: #ecf0f1;
+}
+
+body.night .emotion-app {
+    background: rgba(44, 62, 80, 0.9);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+body.night h1 {
+    color: #ecf0f1;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+body.night #emotion-input {
+    background: rgba(52, 73, 94, 0.8);
+    border-color: #34495e;
+    color: #ecf0f1;
+}
+
+body.night #emotion-input::placeholder {
+    color: #95a5a6;
+}
+
+body.night .response-bubble {
+    background: rgba(52, 73, 94, 0.9);
+    color: #ecf0f1;
+}
+
+body.night .toggle-label {
+    color: #ecf0f1;
+}
+
+body.night .voice-btn {
+    background: rgba(236, 240, 241, 0.1);
+}
+
+body.night .voice-btn:hover {
+    background: rgba(236, 240, 241, 0.2);
+}
+
+body.night .suggestions {
+    background: #2c3e50;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+body.night .suggestion-item {
+    color: #ecf0f1;
+}
+
+body.night .suggestion-item:hover {
+    background-color: #34495e;
+}
+
+/* 不同情绪的背景 */
+body.happy {
+    background: linear-gradient(135deg, #fceabb 0%, #f8b500 100%);
+}
+
+body.sad {
+    background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+}
+
+body.tired {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+body.anxious {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+body.angry {
+    background: linear-gradient(135deg, #fad0c4 0%, #ffd1ff 100%);
+}
+
+body.bored {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+}
+
+body.wronged {
+    background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+}
+
+body.confused {
+    background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+}
+
+body.lonely {
+    background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+}
+
+body.giveup {
+    background: linear-gradient(135deg, #fad0c4 0%, #ffd1ff 100%);
+}
+
+body.encouraged {
+    background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+}/* 动态背景 */
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+/* 云朵动画 */
+.clouds {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50px;
+    filter: blur(10px);
+}
+
+.cloud-1 {
+    width: 150px;
+    height: 60px;
+    top: 20%;
+    left: -150px;
+    animation: float 30s linear infinite;
+}
+
+.cloud-2 {
+    width: 200px;
+    height: 80px;
+    top: 40%;
+    left: -200px;
+    animation: float 45s linear infinite 5s;
+}
+
+.cloud-3 {
+    width: 120px;
+    height: 50px;
+    top: 60%;
+    left: -120px;
+    animation: float 35s linear infinite 2s;
+}
+
+@keyframes float {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100vw);
+    }
+}
+
+/* 星星动画 */
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    0% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 主应用容器 */
+.emotion-app {
+    max-width: 600px;
+    margin: 60px auto;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    text-align: center;
+}
+
+h1 {
+    color: #6b5b95;
+    margin-bottom: 32px;
+    font-weight: 600;
+    font-size: 28px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* 设置区域 */
+.settings-section {
+    margin-bottom: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.toggle-label {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 14px;
+    color: #6b5b95;
+    margin: 0;
+}
+
+/* 心情日记按钮 */
+.diary-btn {
+    padding: 8px 16px;
+    background: rgba(107, 91, 149, 0.1);
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.diary-btn:hover {
+    background: rgba(107, 91, 149, 0.2);
+    transform: scale(1.05);
+}
+
+/* 模态框样式 */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 10% auto;
+    padding: 30px;
+    border-radius: 20px;
+    width: 80%;
+    max-width: 600px;
+    max-height: 70vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.close-btn {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #6b5b95;
+}
+
+.close-btn:hover {
+    color: #333;
+}
+
+.diary-content {
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+.diary-entry {
+    margin-bottom: 30px;
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(248, 249, 250, 0.8);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.diary-date {
+    font-weight: bold;
+    color: #6b5b95;
+    margin-bottom: 15px;
+    font-size: 18px;
+    border-bottom: 2px solid #e1e8ed;
+    padding-bottom: 10px;
+}
+
+.diary-records {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.diary-record-item {
+    padding: 15px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+}
+
+.diary-time {
+    font-size: 14px;
+    color: #95a5a6;
+    margin-bottom: 5px;
+}
+
+.diary-emotion {
+    font-style: italic;
+    color: #6b5b95;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.diary-content-item {
+    margin-top: 10px;
+}
+
+.diary-user-input {
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    background: rgba(168, 192, 214, 0.2);
+}
+
+.diary-response {
+    padding: 10px;
+    border-radius: 8px;
+    background: rgba(78, 205, 196, 0.2);
+}
+
+.diary-empty {
+    text-align: center;
+    color: #95a5a6;
+    font-style: italic;
+    padding: 40px 0;
+}
+
+/* 收藏语录样式 */
+.favorites-content {
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+.favorite-item {
+    margin-bottom: 15px;
+    padding: 15px;
+    background: rgba(248, 249, 250, 0.5);
+    border-radius: 10px;
+    position: relative;
+}
+
+.favorite-item .remove-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    color: #95a5a6;
+}
+
+.favorite-item .remove-btn:hover {
+    color: #e74c3c;
+}
+
+/* 夜晚模式下的收藏语录 */
+body.night .favorite-item {
+    background: rgba(52, 73, 94, 0.5);
+}
+
+body.night .favorite-item .remove-btn {
+    color: #95a5a6;
+}
+
+body.night .favorite-item .remove-btn:hover {
+    color: #e74c3c;
+}
+
+/* 夜晚模式下的模态框 */
+body.night .modal-content {
+    background-color: #2c3e50;
+    color: #ecf0f1;
+}
+
+body.night .diary-btn {
+    background: rgba(236, 240, 241, 0.1);
+    color: #ecf0f1;
+}
+
+body.night .diary-btn:hover {
+    background: rgba(236, 240, 241, 0.2);
+}
+
+body.night .close-btn {
+    color: #ecf0f1;
+}
+
+body.night .close-btn:hover {
+    color: #bdc3c7;
+}
+
+body.night .diary-entry {
+    background: rgba(52, 73, 94, 0.8);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    border: none;
+}
+
+body.night .diary-date {
+    color: #ecf0f1;
+    border-bottom: 2px solid #34495e;
+}
+
+body.night .diary-record-item {
+    background: rgba(44, 62, 80, 0.9);
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+}
+
+body.night .diary-time {
+    color: #95a5a6;
+}
+
+body.night .diary-emotion {
+    color: #ecf0f1;
+}
+
+body.night .diary-user-input {
+    background: rgba(168, 192, 214, 0.1);
+}
+
+body.night .diary-response {
+    background: rgba(78, 205, 196, 0.1);
+}
+
+body.night .diary-empty {
+    color: #95a5a6;
+}
+
+.toggle-slider {
+    position: relative;
+    width: 40px;
+    height: 20px;
+    background-color: #e1e8ed;
+    border-radius: 10px;
+    margin-right: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.toggle-slider:before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    background-color: white;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+#animation-toggle:checked + .toggle-slider {
+    background-color: #a8c0d6;
+}
+
+#animation-toggle:checked + .toggle-slider:before {
+    transform: translateX(20px);
+}
+
+#animation-toggle {
+    display: none;
+}
+
+/* 输入区域 */
+.input-section {
+    margin-bottom: 32px;
+    position: relative;
+}
+
+#emotion-input {
+    width: 100%;
+    padding: 16px 60px 16px 20px;
+    border: 2px solid #e1e8ed;
+    border-radius: 25px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.voice-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(107, 91, 149, 0.1);
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.voice-btn:hover {
+    background: rgba(107, 91, 149, 0.2);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.voice-btn.recording {
+    background: rgba(255, 107, 107, 0.2);
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(255, 107, 107, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 107, 107, 0);
+    }
+}
+
+/* 输入框智能提示 */
+.suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-top: 5px;
+    max-height: 150px;
+    overflow-y: auto;
+    z-index: 100;
+    display: none;
+}
+
+.suggestion-item {
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.suggestion-item:hover {
+    background-color: #f8f9fa;
+}
+
+.suggestion-item:first-child {
+    border-radius: 10px 10px 0 0;
+}
+
+.suggestion-item:last-child {
+    border-radius: 0 0 10px 10px;
+}
+
+#emotion-input:focus {
+    outline: none;
+    border-color: #a8c0d6;
+    box-shadow: 0 0 0 3px rgba(168, 192, 214, 0.2);
+    background: white;
+}
+
+/* 回应区域 */
+.response-section {
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.response-bubble {
+    max-width: 80%;
+    padding: 16px 24px;
+    background: rgba(248, 249, 250, 0.9);
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #495057;
+    position: relative;
+    display: inline-block;
+}
+
+.response-text {
+    display: block;
+    margin-right: 30px;
+}
+
+.favorite-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.favorite-btn:hover {
+    transform: scale(1.2);
+}
+
+/* 夜晚模式下的收藏按钮 */
+body.night .favorite-btn {
+    color: #ecf0f1;
+}
+
+.response-bubble.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.response-bubble.fade-out {
+    opacity: 0;
+    transform: translateY(-20px);
+}
+
+/* 动画容器 */
+.animation-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* 爱心动画 */
+.heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #ff6b6b;
+    transform: rotate(45deg);
+    animation: heart-float 3s ease-in-out forwards;
+}
+
+.heart:before,
+.heart:after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #ff6b6b;
+    border-radius: 50%;
+}
+
+.heart:before {
+    top: -10px;
+    left: 0;
+}
+
+.heart:after {
+    top: 0;
+    left: -10px;
+}
+
+@keyframes heart-float {
+    0% {
+        opacity: 1;
+        transform: rotate(45deg) translateY(100vh) scale(0.5);
+    }
+    100% {
+        opacity: 0;
+        transform: rotate(45deg) translateY(-100px) scale(1.5);
+    }
+}
+
+/* 花瓣动画 */
+.petal {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: #ffd93d;
+    border-radius: 15px 0;
+    animation: petal-fall 4s ease-in-out forwards;
+}
+
+@keyframes petal-fall {
+    0% {
+        opacity: 1;
+        transform: translateY(-100px) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(100vh) rotate(360deg);
+    }
+}
+
+/* 月亮动画 */
+.moon {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: #f8f9fa;
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(248, 249, 250, 0.8);
+    animation: moon-rise 6s ease-in-out forwards;
+}
+
+@keyframes moon-rise {
+    0% {
+        opacity: 0;
+        transform: translateY(100vh) scale(0.5);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(50vh) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-100px) scale(0.5);
+    }
+}
+
+/* 星星动画（飘落） */
+.falling-star {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+    animation: star-fall 3s ease-in-out forwards;
+}
+
+@keyframes star-fall {
+    0% {
+        opacity: 1;
+        transform: translateY(-100px) scale(0);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(50vh) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(100vh) scale(0);
+    }
+}
+
+/* 樱花动画 */
+.sakura {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #ffb7c5;
+    border-radius: 15px 0 15px 0;
+    animation: sakura-fall 5s ease-in-out forwards;
+}
+
+@keyframes sakura-fall {
+    0% {
+        opacity: 1;
+        transform: translateY(-100px) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(100vh) rotate(360deg);
+    }
+}
+
+/* 蒲公英动画 */
+.dandelion {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: #f8f9fa;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(248, 249, 250, 0.8);
+    animation: dandelion-float 6s ease-in-out forwards;
+}
+
+@keyframes dandelion-float {
+    0% {
+        opacity: 1;
+        transform: translateY(100vh) scale(0.5);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-100px) scale(1.5);
+    }
+}
+
+/* 流星动画 */
+.meteor {
+    position: absolute;
+    width: 2px;
+    height: 20px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,1));
+    transform: rotate(-45deg);
+    animation: meteor-fall 2s ease-in-out forwards;
+}
+
+@keyframes meteor-fall {
+    0% {
+        opacity: 0;
+        transform: rotate(-45deg) translateX(-100px) translateY(-100px);
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: rotate(-45deg) translateX(100vw) translateY(100vh);
+    }
+}
+
+/* 小宠物容器 */
+.pets-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* 小宠物样式 */
+.pet {
+    position: absolute;
+    font-size: 24px;
+    animation: pet-float 10s ease-in-out infinite;
+}
+
+/* 小宠物浮动动画 */
+@keyframes pet-float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+    50% {
+        transform: translateY(0) rotate(0deg);
+    }
+    75% {
+        transform: translateY(20px) rotate(-5deg);
+    }
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .emotion-app {
+        margin: 40px 20px;
+        padding: 30px;
+    }
+    
+    h1 {
+        font-size: 24px;
+    }
+    
+    #emotion-input {
+        font-size: 14px;
+        padding: 14px 18px;
+    }
+    
+    .response-bubble {
+        font-size: 14px;
+        max-width: 90%;
+    }
+}
+
+@media (max-width: 480px) {
+    .emotion-app {
+        margin: 20px 10px;
+        padding: 20px;
+    }
+    
+    h1 {
+        font-size: 20px;
+        margin-bottom: 24px;
+    }
+    
+    #emotion-input {
+        font-size: 13px;
+        padding: 12px 16px;
+    }
+    
+    .response-section {
+        min-height: 100px;
+    }
+    
+    .response-bubble {
+        font-size: 13px;
+        padding: 12px 16px;
+    }
+}
+
+/* 导出按钮样式 */
+.export-btn {
+    padding: 8px 16px;
+    background: rgba(78, 205, 196, 0.8);
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.export-btn:hover {
+    background: rgba(78, 205, 196, 1);
+    transform: scale(1.05);
+}
+
+/* 夜晚模式下的导出按钮 */
+body.night .export-btn {
+    background: rgba(78, 205, 196, 0.6);
+    color: #ecf0f1;
+}
+
+body.night .export-btn:hover {
+    background: rgba(78, 205, 196, 0.8);
+}
